@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+ web_server:
+  build: ./web_app
+  container_name: my_web_app
+  ports:
+   - "8098:5000"
+
+ nginx_server:
+  image: nginx:latest
+  container_name: my_nginx
+  ports:
+  - "80:80"
+
+ client_app:
+  build: ./client
+  container_name: my_client
+  depends_on:
+   - web_server 
+
